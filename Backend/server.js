@@ -13,6 +13,9 @@ app.use(express.json());
 app.use("/api/users", userRoutes);
 app.use("/api/goals", require("./routes/goalRoutes"));
 app.use("/api/tasks", require("./routes/taskRoutes"));
+app.use("/api/resources", require("./routes/resourceRoutes"));
+app.use("/api/projects", require("./routes/projectRoutes"));
+app.use("/api/analytics", require("./routes/analyticsRoutes"));
 
 app.get('/', (req, res) => {
     res.send('SkillTrack API is running!');

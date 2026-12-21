@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API from "../services/api";
+import { useAuth } from "../context/AuthContext";
 
 const Login = () => {
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -29,11 +31,12 @@ const Login = () => {
     try {
       const response = await API.post("/api/users/login", formData);
 
-      localStorage.setItem("token", response.data.token);
-      localStorage.setItem("user", JSON.stringify(response.data.user));
+      // Update authentication state
+      login(response.data.token, response.data.user);
 
       setMessage("Login successful!");
 
+      // Navigate immediately
       navigate("/dashboard", { replace: true });
     } catch (error) {
       setMessage(
@@ -50,6 +53,7 @@ const Login = () => {
         {/* Branding Section */}
         <div className="relative flex flex-col justify-between overflow-hidden bg-[#123B2A] p-8 text-white md:p-12">
           <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border-[35px] border-white/5" />
+
           <div className="absolute -bottom-24 -left-20 h-72 w-72 rounded-full border-[35px] border-white/5" />
 
           <div className="relative z-10">
@@ -62,6 +66,7 @@ const Login = () => {
                 <h1 className="text-2xl font-bold tracking-tight">
                   SkillTrack
                 </h1>
+
                 <p className="text-xs text-green-200">Learning Workspace</p>
               </div>
             </div>
@@ -99,6 +104,7 @@ const Login = () => {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Email */}
               <div>
                 <label className="mb-2 block text-sm font-semibold text-slate-700">
                   Email Address
@@ -115,6 +121,7 @@ const Login = () => {
                 />
               </div>
 
+              {/* Password */}
               <div>
                 <label className="mb-2 block text-sm font-semibold text-slate-700">
                   Password
@@ -131,6 +138,7 @@ const Login = () => {
                 />
               </div>
 
+              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={loading}
@@ -140,6 +148,7 @@ const Login = () => {
               </button>
             </form>
 
+            {/* Message */}
             {message && (
               <p
                 className={`mt-5 rounded-xl p-3 text-center text-sm ${
@@ -154,6 +163,7 @@ const Login = () => {
 
             <div className="my-7 border-t border-slate-100" />
 
+            {/* Register Link */}
             <p className="text-center text-sm text-slate-500">
               Don't have an account?{" "}
               <Link

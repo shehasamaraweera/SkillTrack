@@ -1,21 +1,22 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const DashboardLayout = () => {
   const navigate = useNavigate();
-  const user = JSON.parse(localStorage.getItem("user") || "{}");
+  const { user, logout } = useAuth();
 
   const navItems = [
     { name: "Dashboard", icon: "⌂", path: "/dashboard" },
     { name: "Learning Goals", icon: "◎", path: "/goals" },
-    { name: "Task Manager", icon: "☑", path: "/tasks"},
-    { name: "Resources", icon: "▤", path: "/resources", disabled: true },
-    { name: "Projects", icon: "▣", path: "/projects", disabled: true },
-    { name: "Analytics", icon: "▥", path: "/analytics", disabled: true },
+    { name: "Task Manager", icon: "☑", path: "/tasks" },
+    { name: "Resources", icon: "▤", path: "/resources" },
+    { name: "Projects", icon: "▣", path: "/projects" },
+    { name: "Analytics", icon: "▥", path: "/analytics" },
+    {name: "My Profile", icon: "👤", path: "/profile" },
   ];
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    logout();
     navigate("/login", { replace: true });
   };
 
@@ -43,43 +44,25 @@ const DashboardLayout = () => {
         </p>
 
         <nav className="flex-1 space-y-2">
-          {navItems.map((item) =>
-            item.disabled ? (
-              <div
-                key={item.name}
-                title="Coming soon"
-                className="flex cursor-not-allowed items-center gap-3 rounded-xl px-4 py-3 text-sm text-green-200/50"
-              >
-                <span className="flex h-7 w-7 items-center justify-center text-lg">
-                  {item.icon}
-                </span>
+          {navItems.map((item) => (
+            <NavLink
+              key={item.name}
+              to={item.path}
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-200 ${
+                  isActive
+                    ? "bg-white font-semibold text-green-900 shadow-sm"
+                    : "text-green-100 hover:bg-green-800 hover:text-white"
+                }`
+              }
+            >
+              <span className="flex h-7 w-7 items-center justify-center text-lg">
+                {item.icon}
+              </span>
 
-                <span>{item.name}</span>
-
-                <span className="ml-auto rounded-md bg-green-800 px-2 py-1 text-[9px] font-medium text-green-200">
-                  Soon
-                </span>
-              </div>
-            ) : (
-              <NavLink
-                key={item.name}
-                to={item.path}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-200 ${
-                    isActive
-                      ? "bg-white font-semibold text-green-900 shadow-sm"
-                      : "text-green-100 hover:bg-green-800 hover:text-white"
-                  }`
-                }
-              >
-                <span className="flex h-7 w-7 items-center justify-center text-lg">
-                  {item.icon}
-                </span>
-
-                <span>{item.name}</span>
-              </NavLink>
-            ),
-          )}
+              <span>{item.name}</span>
+            </NavLink>
+          ))}
         </nav>
 
         {/* Learning Reminder */}
@@ -108,12 +91,12 @@ const DashboardLayout = () => {
         {/* User Profile */}
         <div className="mt-4 flex items-center gap-3 border-t border-green-700 px-3 pt-5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-700 font-bold text-white">
-            {(user.name || "U").charAt(0).toUpperCase()}
+            {(user?.name || "U").charAt(0).toUpperCase()}
           </div>
 
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-white">
-              {user.name || "Learner"}
+              {user?.name || "Learner"}
             </p>
 
             <p className="text-xs text-green-200">Student Account</p>
