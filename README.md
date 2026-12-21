@@ -1,11 +1,11 @@
 # SkillTrack
 
-SkillTrack is a personal learning and productivity management system built using the MERN stack. It helps users organize their learning journey, manage goals and tasks, save useful resources, track projects, and monitor their progress.
+SkillTrack is a personal learning and productivity management system built using the MERN stack. It helps users manage goals, tasks, learning resources, projects, and track their progress.
 
 ## Live Demo
 
-- **Frontend:** https://skilltrack-frontend-ten.vercel.app/login
-- **Backend API:** https://skilltrack-backend.vercel.app/
+- [Visit SkillTrack](https://skilltrack-frontend-ten.vercel.app/login)
+- [Backend API](https://skilltrack-backend.vercel.app/)
 
 ## Technologies Used
 
@@ -16,16 +16,16 @@ SkillTrack is a personal learning and productivity management system built using
 - Tailwind CSS
 - JWT Authentication
 
-## Main Features
+## Features
 
-- User registration and login
-- Goal management
-- Task management
-- Learning resource management
-- Project tracking
-- Progress analytics
-- User profile management
+- User Authentication
+- Goal Management
+- Task Management
+- Learning Resource Management
+- Project Tracking
+- Progress Analytics
+- User Profile Management
 
 ---
 
-Developed by **Shehara Samaraweera**
+**Developed by Shehara Samaraweera**
