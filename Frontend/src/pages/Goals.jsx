@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import API from "../services/api";
 
 const initialForm = {
@@ -115,6 +115,10 @@ const Goals = () => {
 
   const [progressDrafts, setProgressDrafts] = useState({});
 
+  // Smooth scroll reference
+  const formRef = useRef(null);
+  const [shouldScrollToForm, setShouldScrollToForm] = useState(false);
+
   // Fetch learning goals
   const fetchGoals = async () => {
     try {
@@ -131,6 +135,18 @@ const Goals = () => {
   useEffect(() => {
     fetchGoals();
   }, []);
+
+  // Scroll to the form after it becomes visible
+  useEffect(() => {
+    if (showForm && shouldScrollToForm && formRef.current) {
+      formRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+
+      setShouldScrollToForm(false);
+    }
+  }, [showForm, shouldScrollToForm]);
 
   // Calculate dashboard statistics
   const stats = useMemo(() => {
@@ -205,6 +221,7 @@ const Goals = () => {
     setFormData(initialForm);
     setShowForm(true);
     setMessage("");
+    setShouldScrollToForm(true);
   };
 
   // Create or update a goal
@@ -262,7 +279,7 @@ const Goals = () => {
 
     setShowForm(true);
     setMessage("");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    setShouldScrollToForm(true);
   };
 
   // Delete goal
@@ -533,7 +550,10 @@ const Goals = () => {
 
       {/* CREATE / EDIT FORM */}
       {showForm && (
-        <section className="animate-[fadeIn_0.3s_ease-out] overflow-hidden rounded-2xl border border-green-100 bg-white shadow-lg">
+        <section
+          ref={formRef}
+          className="scroll-mt-6 animate-[fadeIn_0.3s_ease-out] overflow-hidden rounded-2xl border border-green-100 bg-white shadow-lg"
+        >
           <div className="flex items-center justify-between border-b border-green-50 bg-green-50/60 px-6 py-5 md:px-8">
             <div>
               <div className="flex items-center gap-2">

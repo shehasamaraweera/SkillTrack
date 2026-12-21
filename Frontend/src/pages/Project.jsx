@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import API from "../services/api";
 
 const emptyForm = {
@@ -115,6 +115,10 @@ const Projects = () => {
   const [savingProgress, setSavingProgress] = useState(null);
   const [savingMilestone, setSavingMilestone] = useState(null);
 
+  // Form scrolling
+  const formRef = useRef(null);
+  const [shouldScrollToForm, setShouldScrollToForm] = useState(false);
+
   // Fetch projects
   const fetchProjects = async () => {
     try {
@@ -130,6 +134,18 @@ const Projects = () => {
   useEffect(() => {
     fetchProjects();
   }, []);
+
+  // Scroll to the form after it becomes visible
+  useEffect(() => {
+    if (showForm && shouldScrollToForm && formRef.current) {
+      formRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+
+      setShouldScrollToForm(false);
+    }
+  }, [showForm, shouldScrollToForm]);
 
   // Project statistics
   const stats = useMemo(() => {
@@ -269,19 +285,14 @@ const Projects = () => {
     setShowForm(false);
   };
 
+  // Open create form and scroll to it
   const openCreateForm = () => {
     setFormData(emptyForm);
     setEditingId(null);
-    setShowForm(true);
     setMessage("");
     setError("");
-
-    setTimeout(() => {
-      document.getElementById("project-form")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }, 50);
+    setShouldScrollToForm(true);
+    setShowForm(true);
   };
 
   // Create or update project
@@ -362,7 +373,7 @@ const Projects = () => {
     }
   };
 
-  // Edit project
+  // Edit project and scroll to the form
   const handleEdit = (project) => {
     setEditingId(project._id);
 
@@ -394,11 +405,7 @@ const Projects = () => {
     setShowForm(true);
     setError("");
     setMessage("");
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    setShouldScrollToForm(true);
   };
 
   // Delete project
@@ -725,6 +732,7 @@ const Projects = () => {
       {/* CREATE / EDIT FORM */}
       {showForm && (
         <section
+          ref={formRef}
           id="project-form"
           className="scroll-mt-6 overflow-hidden rounded-2xl border border-green-100 bg-white shadow-lg"
         >

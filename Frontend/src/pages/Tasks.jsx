@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import API from "../services/api";
 
 const initialForm = {
@@ -24,6 +24,10 @@ const Tasks = () => {
   const [statusFilter, setStatusFilter] = useState("All");
   const [priorityFilter, setPriorityFilter] = useState("All");
 
+  // Smooth scroll references
+  const formRef = useRef(null);
+  const [shouldScrollToForm, setShouldScrollToForm] = useState(false);
+
   const fetchTasks = async () => {
     try {
       setError("");
@@ -39,6 +43,18 @@ const Tasks = () => {
   useEffect(() => {
     fetchTasks();
   }, []);
+
+  // Scroll to the form after it becomes visible
+  useEffect(() => {
+    if (showForm && shouldScrollToForm && formRef.current) {
+      formRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+
+      setShouldScrollToForm(false);
+    }
+  }, [showForm, shouldScrollToForm]);
 
   const handleChange = (e) => {
     setFormData({
@@ -57,8 +73,8 @@ const Tasks = () => {
     resetForm();
     setMessage("");
     setError("");
+    setShouldScrollToForm(true);
     setShowForm(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleEditTask = (task) => {
@@ -74,8 +90,8 @@ const Tasks = () => {
     });
     setMessage("");
     setError("");
+    setShouldScrollToForm(true);
     setShowForm(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleSubmit = async (e) => {
@@ -485,7 +501,10 @@ const Tasks = () => {
 
       {/* CREATE / EDIT FORM */}
       {showForm && (
-        <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg">
+        <section
+          ref={formRef}
+          className="scroll-mt-6 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg"
+        >
           <div className="flex items-center justify-between bg-gradient-to-r from-[#123B2A] to-[#1B5E3B] p-6 text-white">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-green-200">
