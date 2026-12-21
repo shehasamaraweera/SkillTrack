@@ -7,7 +7,7 @@ const DashboardLayout = () => {
   const navItems = [
     { name: "Dashboard", icon: "⌂", path: "/dashboard" },
     { name: "Learning Goals", icon: "◎", path: "/goals" },
-    { name: "Task Manager", icon: "☑", path: "/tasks", disabled: true },
+    { name: "Task Manager", icon: "☑", path: "/tasks"},
     { name: "Resources", icon: "▤", path: "/resources", disabled: true },
     { name: "Projects", icon: "▣", path: "/projects", disabled: true },
     { name: "Analytics", icon: "▥", path: "/analytics", disabled: true },

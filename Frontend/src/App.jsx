@@ -5,6 +5,7 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Goals from "./pages/Goals";
 import DashboardLayout from "./components/DashboardLayout";
+import Tasks from "./pages/Tasks";
 
 function App() {
   const isAuthenticated = Boolean(localStorage.getItem("token"));
@@ -49,6 +50,7 @@ function App() {
         >
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/goals" element={<Goals />} />
+          <Route path="/tasks" element={<Tasks />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
