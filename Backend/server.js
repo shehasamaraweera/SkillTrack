@@ -9,7 +9,9 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+
 app.use("/api/users", userRoutes);
+app.use("/api/goals", require("./routes/goalRoutes"));
 
 app.get('/', (req, res) => {
     res.send('SkillTrack API is running!');
