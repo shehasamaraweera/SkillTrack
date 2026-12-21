@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+import Goals from "./pages/Goals";
 
 function App() {
   const isAuthenticated = Boolean(localStorage.getItem("token"));
@@ -27,6 +28,8 @@ function App() {
             isAuthenticated ? <Dashboard /> : <Navigate to="/login" replace />
           }
         />
+
+        <Route path="/goals" element={<Goals />} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

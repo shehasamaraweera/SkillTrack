@@ -23,7 +23,7 @@ const Dashboard = () => {
   ];
 
   const progress = [
-    { title: "Web Development", value: 80, color: "bg-blue-500" },
+    { title: "Web Development", value: 80, color: "bg-green-500" },
     { title: "Programming", value: 60, color: "bg-violet-500" },
     { title: "Database Management", value: 45, color: "bg-cyan-500" },
   ];
@@ -56,7 +56,7 @@ const Dashboard = () => {
       {/* Sidebar */}
       <aside className="sidebar flex flex-col">
         <div className="mb-12 flex items-center gap-3 px-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-xl font-bold text-white">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-600 text-xl font-bold text-white">
             S
           </div>
           <div>
@@ -88,7 +88,7 @@ const Dashboard = () => {
           ))}
         </nav>
 
-        <div className="mt-8 rounded-2xl bg-blue-50 p-4">
+        <div className="mt-8 rounded-2xl bg-green-50 p-4">
           <div className="mb-2 text-xl">💡</div>
           <h3 className="text-sm font-semibold text-slate-800">
             Keep learning!
@@ -112,7 +112,7 @@ const Dashboard = () => {
         {/* Header */}
         <header className="mb-9 flex flex-wrap items-center justify-between gap-5">
           <div>
-            <p className="mb-2 text-sm font-medium text-blue-600">
+            <p className="mb-2 text-sm font-medium text-green-600">
               YOUR LEARNING SPACE
             </p>
             <h2 className="text-2xl font-bold tracking-tight text-slate-800 md:text-3xl">
@@ -124,7 +124,7 @@ const Dashboard = () => {
           </div>
 
           <div className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3 shadow-sm">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-700">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-100 font-bold text-green-700">
               {(user.name || "U").charAt(0).toUpperCase()}
             </div>
             <div>
@@ -157,7 +157,7 @@ const Dashboard = () => {
                   <p className="text-sm font-medium text-slate-500">
                     {stat.title}
                   </p>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-600">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-xl text-green-600">
                     {stat.icon}
                   </div>
                 </div>
@@ -192,7 +192,7 @@ const Dashboard = () => {
                   Track your learning journey
                 </p>
               </div>
-              <div className="rounded-xl bg-blue-50 px-3 py-2 text-sm font-bold text-blue-600">
+              <div className="rounded-xl bg-green-50 px-3 py-2 text-sm font-bold text-green-600">
                 65%
               </div>
             </div>
@@ -202,10 +202,10 @@ const Dashboard = () => {
                 <span className="font-semibold text-slate-700">
                   Overall completion
                 </span>
-                <span className="font-bold text-blue-600">65%</span>
+                <span className="font-bold text-green-600">65%</span>
               </div>
               <div className="h-3 overflow-hidden rounded-full bg-slate-200">
-                <div className="h-full w-[65%] rounded-full bg-blue-500" />
+                <div className="h-full w-[65%] rounded-full bg-green-500" />
               </div>
               <p className="mt-3 text-xs text-slate-400">
                 You are making good progress. Keep going!
@@ -245,7 +245,7 @@ const Dashboard = () => {
                   Your latest activities
                 </p>
               </div>
-              <button className="text-sm font-semibold text-blue-600 hover:text-blue-700">
+              <button className="text-sm font-semibold text-green-600 hover:text-green-700">
                 View all →
               </button>
             </div>
@@ -257,7 +257,7 @@ const Dashboard = () => {
                   className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 p-4 transition hover:bg-slate-50"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
                       ✓
                     </div>
                     <div>
@@ -283,11 +283,11 @@ const Dashboard = () => {
               ))}
             </div>
 
-            <div className="mt-5 rounded-xl bg-blue-50 p-4">
-              <p className="text-sm font-semibold text-blue-800">
+            <div className="mt-5 rounded-xl bg-green-50 p-4">
+              <p className="text-sm font-semibold text-green-800">
                 Stay organized!
               </p>
-              <p className="mt-1 text-xs text-blue-600">
+              <p className="mt-1 text-xs text-green-600">
                 Complete your pending tasks to stay on track.
               </p>
             </div>
@@ -295,15 +295,15 @@ const Dashboard = () => {
         </section>
 
         {/* Motivation Section */}
-        <section className="overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 to-sky-500 p-7 text-white md:p-9">
+        <section className="overflow-hidden rounded-2xl bg-gradient-to-r from-green-800 to-green-600 p-7 text-white md:p-9">
           <div className="max-w-xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-blue-100">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-green-100">
               Your daily reminder
             </p>
             <h3 className="text-2xl font-bold md:text-3xl">
               Keep Moving Forward!
             </h3>
-            <p className="mt-3 text-sm leading-6 text-blue-50">
+            <p className="mt-3 text-sm leading-6 text-green-50">
               Every small step brings you closer to your goals. Stay consistent,
               keep learning, and celebrate your progress.
             </p>
