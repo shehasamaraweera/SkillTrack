@@ -24,12 +24,30 @@ const Register = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setMessage("");
+
+    const normalizedEmail = formData.email.trim().toLowerCase();
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(normalizedEmail)) {
+      setMessage("Please enter a valid email address.");
+      return;
+    }
+
+    if (formData.password.length < 8) {
+      setMessage("Password must contain at least 8 characters.");
+      return;
+    }
+
     setLoading(true);
 
     try {
-      await API.post("/api/users", formData);
+      await API.post("/api/users", {
+        ...formData,
+        email: normalizedEmail,
+      });
 
-      setMessage("Account created successfully!");
       navigate("/login", { replace: true });
     } catch (error) {
       setMessage(
@@ -149,6 +167,7 @@ const Register = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="name@example.com"
+                  autoComplete="email"
                   required
                   className="w-full rounded-xl border border-[#DCE8DE] bg-[#FAFCFA] px-4 py-3.5 text-sm text-slate-800 outline-none transition focus:border-[#1B5E3B] focus:bg-white focus:ring-4 focus:ring-green-100"
                 />

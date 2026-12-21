@@ -15,6 +15,14 @@ const createUser = async (req, res) => {
 
     const normalizedEmail = email.trim().toLowerCase();
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(normalizedEmail)) {
+      return res.status(400).json({
+        message: "Please enter a valid email address",
+      });
+    }
+
     const existingUser = await User.findOne({
       email: normalizedEmail,
     });
