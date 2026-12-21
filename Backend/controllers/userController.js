@@ -1,5 +1,6 @@
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
 
 // Create a new user
 const createUser = async (req, res) => {
@@ -89,14 +90,21 @@ const loginUser = async (req, res) => {
       });
     }
 
+    // Generate JWT token
+    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
+      expiresIn: process.env.JWT_EXPIRES_IN,
+    });
+
     res.status(200).json({
       message: "Login successful",
+      token,
       user: {
         id: user._id,
         name: user.name,
         email: user.email,
       },
     });
+
   } catch (error) {
     res.status(500).json({
       message: error.message,
@@ -104,8 +112,33 @@ const loginUser = async (req, res) => {
   }
 };
 
+// Get logged-in user's profile
+const getProfile = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id)
+            .select('-password');
+
+        if (!user) {
+            return res.status(404).json({
+                message: 'User not found'
+            });
+        }
+
+        res.status(200).json({
+            message: 'Profile retrieved successfully',
+            user
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
+};
+
 module.exports = {
   createUser,
   getUsers,
   loginUser,
+  getProfile,
 };
