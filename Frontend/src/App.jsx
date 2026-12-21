@@ -4,6 +4,7 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Goals from "./pages/Goals";
+import DashboardLayout from "./components/DashboardLayout";
 
 function App() {
   const isAuthenticated = Boolean(localStorage.getItem("token"));
@@ -18,18 +19,37 @@ function App() {
           }
         />
 
-        <Route path="/register" element={<Register />} />
-
-        <Route path="/login" element={<Login />} />
-
         <Route
-          path="/dashboard"
+          path="/register"
           element={
-            isAuthenticated ? <Dashboard /> : <Navigate to="/login" replace />
+            isAuthenticated ? (
+              <Navigate to="/dashboard" replace />
+            ) : (
+              <Register />
+            )
           }
         />
 
-        <Route path="/goals" element={<Goals />} />
+        <Route
+          path="/login"
+          element={
+            isAuthenticated ? <Navigate to="/dashboard" replace /> : <Login />
+          }
+        />
+
+        {/* Protected dashboard pages */}
+        <Route
+          element={
+            isAuthenticated ? (
+              <DashboardLayout />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        >
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/goals" element={<Goals />} />
+        </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
